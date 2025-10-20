@@ -13,7 +13,7 @@ This reference covers the [JavaScript helper](https://dev.twitch.tv/docs/extensi
 
 ## JavaScript Helper
 
-| Namespace | See â¦ |
+| Namespace | See … |
 | --- | --- |
 | `window.Twitch.ext` | [Helper: Extensions](https://dev.twitch.tv/docs/extensions/reference/#helper-extensions) |
 | `window.Twitch.ext.actions` | [Helper: Actions](https://dev.twitch.tv/docs/extensions/reference/#helper-actions) |
@@ -25,8 +25,8 @@ This reference covers the [JavaScript helper](https://dev.twitch.tv/docs/extensi
 
 The Extensions JavaScript helper uses these strings:
 
-* `version` â This encodes the Helper version in 1.1.1 ([semantic versioning](https://semver.org/)) format.
-* `environment` â This encodes the environment. For external users, this is always `production`.
+* `version` — This encodes the Helper version in 1.1.1 ([semantic versioning](https://semver.org/)) format.
+* `environment` — This encodes the environment. For external users, this is always `production`.
 
 ### onAuthorized
 
@@ -83,14 +83,14 @@ This callback is fired when the context of an extension is fired.
 | `displayResolution` | string | Display size of the player. |
 | `game` | string | Game being broadcast. |
 | `hlsLatencyBroadcaster` | number | Number of seconds of latency between the broadcaster and viewer. |
-| `hostingInfo` | object | Information about the current channel's hosting status, or `undefined` if the channel is not currently hosting. *Host mode* enables broadcasters to stream another channel's live broadcast (audio, video, and Extensions), while the host broadcaster is offline or interacting only with chat.This object contains two strings:  * hostedChannelId â Numeric ID of the channel being hosted by the currently visible channel * hostingChannelId â Numeric ID of the host channel |
+| `hostingInfo` | object | Information about the current channel's hosting status, or `undefined` if the channel is not currently hosting. *Host mode* enables broadcasters to stream another channel's live broadcast (audio, video, and Extensions), while the host broadcaster is offline or interacting only with chat.This object contains two strings:  * hostedChannelId — Numeric ID of the channel being hosted by the currently visible channel * hostingChannelId — Numeric ID of the host channel |
 | `isFullScreen` | boolean | If `true`, the viewer is watching in fullscreen mode. Do not use this for mobile extensions; it is not sent for mobile. |
 | `isMuted` | boolean | If `true`, the viewer has muted the stream. |
 | `isPaused` | boolean | If `true`, the viewer has paused the stream. |
 | `isTheatreMode` | boolean | If `true`, the viewer is watching in theater mode. Do not use this for mobile extensions; it is not sent for mobile. |
 | `language` | string | Language of the broadcast (e.g., `"en"`). |
-| `mode` | string | Valid values:  * viewer â The helper was loaded in a viewer context, such as the Twitch channel page. * dashboard â The helper was loaded into a broadcaster control context, like the live dashboard. Use this mode to present controls that allow the broadcaster to update the extension's behavior during broadcast. * config â The helper was loaded into the extension dashboard for configuration, including initial configuration. All setup needed to run the extension should be in this mode. |
-| `playbackMode` | string | Indicates how the stream is being played. Valid values:  * video â Normal video playback. * audio â Audio-only mode. Applies only to mobile apps. * remote â Using a remote display device (e.g., Chromecast). Video statistics may be incorrect or unavailable. * chat-only â No video or audio, chat only. Applies only to mobile apps. Video statistics may be incorrect or unavailable. |
+| `mode` | string | Valid values:  * viewer — The helper was loaded in a viewer context, such as the Twitch channel page. * dashboard — The helper was loaded into a broadcaster control context, like the live dashboard. Use this mode to present controls that allow the broadcaster to update the extension's behavior during broadcast. * config — The helper was loaded into the extension dashboard for configuration, including initial configuration. All setup needed to run the extension should be in this mode. |
+| `playbackMode` | string | Indicates how the stream is being played. Valid values:  * video — Normal video playback. * audio — Audio-only mode. Applies only to mobile apps. * remote — Using a remote display device (e.g., Chromecast). Video statistics may be incorrect or unavailable. * chat-only — No video or audio, chat only. Applies only to mobile apps. Video statistics may be incorrect or unavailable. |
 | `theme` | string | The user's theme setting on the Twitch website. Valid values: `"light"` or `"dark"`. |
 | `videoResolution` | string | Resolution of the broadcast. |
 | `volume` | number | Currently selected player volume. Valid values: between 0 and 1. |
@@ -107,11 +107,11 @@ This callback is fired if any errors are generated by the extension helper.
 
 `window.Twitch.ext.onHighlightChanged: void function(callback: Function)`
 
-This function allows an extension to adjust its visibility when the viewer highlights the extension by hovering over the extensionâs menu icon or open menu, in the video player. The function applies only to video-overlay and component Extensions.
+This function allows an extension to adjust its visibility when the viewer highlights the extension by hovering over the extension’s menu icon or open menu, in the video player. The function applies only to video-overlay and component Extensions.
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| `callback` | function | A callback that is called with one argument:  * isHighlighted â A boolean indicating whether the extension is highlighted by the user. |
+| `callback` | function | A callback that is called with one argument:  * isHighlighted — A boolean indicating whether the extension is highlighted by the user. |
 
 ### onPositionChanged
 
@@ -127,11 +127,11 @@ This function registers a callback that gets called whenever an extension change
 
 `window.Twitch.ext.onVisibilityChanged: void function(callback: Function)`
 
-This function registers a callback that gets called whenever an extension is hidden/re-shown, either due to the viewerâs action or due to extensions hiding due to the video player changing to a state where extensions are not shown (such as when the video pauses or an ad is running). When an extension is not visible, it does not receive `onContext` updates and must perform only minimal work in the background.
+This function registers a callback that gets called whenever an extension is hidden/re-shown, either due to the viewer’s action or due to extensions hiding due to the video player changing to a state where extensions are not shown (such as when the video pauses or an ad is running). When an extension is not visible, it does not receive `onContext` updates and must perform only minimal work in the background.
 
 | Argument | Type | Description |
 | --- | --- | --- |
-| `callback` | function | A callback that is called with one or two arguments:  * isVisible â A boolean indicating whether the extension is visible. * context â A fresh context object like the one passed by onContext. context is present only when isVisible is true. |
+| `callback` | function | A callback that is called with one or two arguments:  * isVisible — A boolean indicating whether the extension is visible. * context — A fresh context object like the one passed by onContext. context is present only when isVisible is true. |
 
 ### send
 
@@ -201,10 +201,10 @@ This function registers a callback that is invoked whenever a user completes an 
 
 `window.Twitch.ext.actions.requestIdShare: function()`
 
-This function opens a prompt for users to share their identity. After a successful identity link, the `Twitch.ext.onAuthorized` callback is invoked with the userâs ID. This function has no effect if:
+This function opens a prompt for users to share their identity. After a successful identity link, the `Twitch.ext.onAuthorized` callback is invoked with the user’s ID. This function has no effect if:
 
 * Your extension does not have identity linking enabled.
-* It is called when the extension is installed on the userâs own channel.
+* It is called when the extension is installed on the user’s own channel.
 
 ## Helper: Configuration
 
@@ -266,7 +266,7 @@ This flag will be false if:
 
 If this flag is `true`, you can send a chat message to the current channel using [Send Extension Chat Message](https://dev.twitch.tv/docs/api/reference#send-extension-chat-message) (subject to the authentication requirements documented for that endpoint). This flag may be false if:
 
-* You did not enable the âChat Capabilitiesâ option for your extension on the Twitch developer site.
+* You did not enable the “Chat Capabilities” option for your extension on the Twitch developer site.
 * The broadcaster disabled chat for your extension.
 
 ### isSubscriptionStatusAvailable
@@ -277,8 +277,8 @@ If this flag is `true`, your extension has the ability to get the subscription s
 
 This flag may be false if:
 
-* You did not enable the âSubscription Statusâ option for your extension on the Twitch developer site.
-* The broadcaster did not grant your extension the permission to view their viewerâs subscriber status when they activated the extension, or they revoked that permission from the Manage Permissions page.
+* You did not enable the “Subscription Status” option for your extension on the Twitch developer site.
+* The broadcaster did not grant your extension the permission to view their viewer’s subscriber status when they activated the extension, or they revoked that permission from the Manage Permissions page.
 
 ### onChanged [features]
 
@@ -376,9 +376,9 @@ This function sets the state of the extension helper, so it does not call live s
 
 `window.Twitch.ext.bits.showBitsBalance: void`
 
-Call this function when the viewer hovers over a product in your extension UI, to cause the Twitch UI to display a dialog showing the viewerâs Bits balance. The dialog displays for 1.5 seconds, unless your extension calls `showBitsBalance` again, in which case the 1.5-second timer resets.
+Call this function when the viewer hovers over a product in your extension UI, to cause the Twitch UI to display a dialog showing the viewer’s Bits balance. The dialog displays for 1.5 seconds, unless your extension calls `showBitsBalance` again, in which case the 1.5-second timer resets.
 
-This is a âfire-and-forgetâ function: the extension developer does not need to tell Twitch when the viewer stops hovering over the product.
+This is a “fire-and-forget” function: the extension developer does not need to tell Twitch when the viewer stops hovering over the product.
 
 On mobile, this function is ignored.
 
@@ -434,31 +434,31 @@ The JWT that can be used for front end API requests. For more information, see [
 
 `window.Twitch.ext.viewer.subscriptionStatus: SubscriptionStatus | null`
 
-Subscription status will be an object containing information about the viewerâs subscription. The `SubscriptionStatus` object will have the following properties:
+Subscription status will be an object containing information about the viewer’s subscription. The `SubscriptionStatus` object will have the following properties:
 
 |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- |
-| Property | Type | Description | Â | Â | Â |
+| Property | Type | Description |  |  |  |
 | `tier` | String | null | The tier of the subscription. Possible values are `1000` | `2000` | `3000` for tier one, two, and three subscriptions respectively. |
 
-The value of `subscriptionStatus` will be `null` if the user is either not a subscriber, or opting not to share their identity. The value will also be `null` if the extension otherwise doesnât have subscription capabilities.
+The value of `subscriptionStatus` will be `null` if the user is either not a subscriber, or opting not to share their identity. The value will also be `null` if the extension otherwise doesn’t have subscription capabilities.
 
 ### onChanged
 
 `window.Twitch.ext.viewer.onChanged: void function(callback: Function())`
 
-This function binds a callback will be invoked when the viewerâs status changes (e.g. if a viewer subscribes and changes their subscription status).
+This function binds a callback will be invoked when the viewer’s status changes (e.g. if a viewer subscribes and changes their subscription status).
 
 ## Client Query Parameters
 
-In addition to the context provided by the Javascript helperâs callbacks, the extension window receives the following query parameters, which indicate information about the extension environment that isnât subject to change over the frameâs life cycle.
+In addition to the context provided by the Javascript helper’s callbacks, the extension window receives the following query parameters, which indicate information about the extension environment that isn’t subject to change over the frame’s life cycle.
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `anchor` | string | The type of the anchor in which the extension is activated. Valid only when `platform` is `"web"`. Valid values: `"component"`, `"panel"`, `"video_overlay"`. |
-| `language` | string | The userâs language setting (e.g., `"en"`). |
-| `locale` | string | The userâs language locale (e.g. `"en-US"`) |
-| `mode` | string | The extensionâs mode. Valid values: `"config"`, `"dashboard"`, `"viewer"`. |
+| `language` | string | The user’s language setting (e.g., `"en"`). |
+| `locale` | string | The user’s language locale (e.g. `"en-US"`) |
+| `mode` | string | The extension’s mode. Valid values: `"config"`, `"dashboard"`, `"viewer"`. |
 | `platform` | string | The platform on which the Twitch client is running. Valid values: `"mobile"`, `"web"`. |
 | `popout` | boolean | Indicates whether the extension is popped out. If `true`, the extension is running in its own window; otherwise, `false`. |
 | `state` | string | The release state of the extension. Valid values: `"testing"`, `"hosted_test"`, `"approved"`, `"released"`, `"ready_for_review"`, `"in_review"`, `"pending_action"`, `"uploading"`. |
@@ -472,7 +472,7 @@ In addition to the context provided by the Javascript helperâs callbacks, t
 | `is_unlinked` | boolean | `true` when the token is for a user that previously shared identity; otherwise, `false`. |
 | `opaque_user_id` | string | Identifies the session using this JWT. Any token generated by your EBS should leave this field blank. When present, the value is interpreted as follows:  * Values beginning with "U" are stable references to a Twitch account across sessions and channels. You can use them to provide persistent services to users. * Values beginning with "A" are transient references to an anonymous Twitch session; the user has not logged into the Twitch website. *These values are not stable and should never be associated with persistent data.* It is possible for them to represent different users over time. If your extension requires a stable user identity, your front-end interface should display an appropriate login request when this field does not begin with "U."  Broadcasters' tokens are set with "U" + their Twitch user IDs, to avoid confusing opaque IDs with user IDs when the broadcaster is a viewer. |
 | `pubsub_perms` | object | Defines the ability of the token holder to send and listen to messages for your extension. `pubsub_perms` contains two arrays: `listen` and `send`, which contain the topics the associated user is allowed to listen to and publish to, respectively.  A wildcard/asterisk means the associated user can listen/publish to all topics associated with that extension/channel combination. A list of specific values means only the specified targets are allowed. If a permission is absent, it is equivalent to the empty listing: there are no default allowed targets. When sending messages from the EBS, specify an asterisk as the `send` permission, to allow the message to pass through the system.  For an example, see [Example JWT Payload](https://dev.twitch.tv/docs/extensions/reference/#example-jwt-payload). |
-| `role` | string | Type of user for whom this JWT has been signed. This is required. Valid values:  * broadcaster â The owner of the channel, who should have configuration rights. * moderator â A viewer who has moderation rights on the channel. This is provided only for users who allow your extension to identify them. * viewer â A user watching the channel. * external â The token is not from a Twitch token generator. Your EBS should use this value to generate tokens when it broadcasts messages. *Multiple endpoints require this role.* |
+| `role` | string | Type of user for whom this JWT has been signed. This is required. Valid values:  * broadcaster — The owner of the channel, who should have configuration rights. * moderator — A viewer who has moderation rights on the channel. This is provided only for users who allow your extension to identify them. * viewer — A user watching the channel. * external — The token is not from a Twitch token generator. Your EBS should use this value to generate tokens when it broadcasts messages. *Multiple endpoints require this role.* |
 | `user_id` | string | The user's Twitch user ID. This is provided only for users who allow your extension to identify them. There are no guarantees this will be available, as users can revoke an extension's ability to identify them at any time. Users who revoke an extension's ability to identify them are issued a new opaque identifier. |
 
 ### Example JWT Payload

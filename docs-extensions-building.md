@@ -21,11 +21,11 @@ On the Twitch developer site, you are prompted to submit separate front ends for
 
 Proper layout, rendering, performance, and interaction on mobile devices are not the same as they are on the web, so if you provide mobile support, test your extension thoroughly on the Twitch mobile app.
 
-**Note:** As of July 9th 2024, there is no longer a requirement to have an Apple Developer account, or fill out the âiOS Allowlist Requestâ form, to allow an Extension to work on the iOS version of the Twitch app. All mobile Extensions, existing and new, are available on iOS and Android without additional requirements in the submission process.
+**Note:** As of July 9th 2024, there is no longer a requirement to have an Apple Developer account, or fill out the “iOS Allowlist Request” form, to allow an Extension to work on the iOS version of the Twitch app. All mobile Extensions, existing and new, are available on iOS and Android without additional requirements in the submission process.
 
 ### Extension Helper Library
 
-An extensionâs iframe must import the Extension Helper JavaScript file, created and hosted by Twitch. It provides methods for dealing with authentication, receiving notifications of stream properties, and listening to PubSub events. All HTML files included in your Extension must load the Extension Helper. To do so, include this line:
+An extension’s iframe must import the Extension Helper JavaScript file, created and hosted by Twitch. It provides methods for dealing with authentication, receiving notifications of stream properties, and listening to PubSub events. All HTML files included in your Extension must load the Extension Helper. To do so, include this line:
 
 ```
 <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
@@ -37,7 +37,7 @@ For details on the Extension Helper, including the callbacks and functions it pr
 
 The EBS is your optional backend service that supports the extension. Your EBS can be written in whatever language you prefer. Depending on the nature of your extension, it generally should be capable of the operations described below.
 
-Note: An extension without an EBS usually acts as a display panel for 3rd party API calls (like a Twitch recent follower list). An EBS is unnecessary in such cases because an existing service can perform all the work necessary to generate content. Many popular utility extensions are âdisplay onlyâ.
+Note: An extension without an EBS usually acts as a display panel for 3rd party API calls (like a Twitch recent follower list). An EBS is unnecessary in such cases because an existing service can perform all the work necessary to generate content. Many popular utility extensions are “display only”.
 
 ### Verifying the JWT
 
@@ -56,7 +56,7 @@ Where:
 
 The JWTs used by Twitch Extensions expire, and verification of them fails after the expiration date. The Extension Helper automatically refreshes the token and then re-calls the `onAuthorized()` callback. Always use the latest JWT supplied by the Extension Helper.
 
-For the full JWT schema and detailed notes on each field, see the â[JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)â section of the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference).
+For the full JWT schema and detailed notes on each field, see the “[JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)” section of the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference).
 
 ### Signing the JWT
 
@@ -76,7 +76,7 @@ Where:
 * `user_id` is the Twitch user ID that owns the extension.
 * `role` is set to `external`.
 
-For more information about these fields, see the [âJWT Schemaâ](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema) section of the the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference).
+For more information about these fields, see the [“JWT Schema”](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema) section of the the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference).
 
 Sign the payload using your [JWT library](https://jwt.io/) of choice, which usually has a calling interface similar to this:
 
@@ -91,7 +91,7 @@ Where:
 
 Note: If the call fails, consult the documentation for your software library for the details on formatting the call.
 
-The shared secret is located in the **Key** field under **Extension Client Configuration** on your extensionâs **Extension Settings** page. The secret is base64 encoded, but some JWT libraries might expect the secret to be a byte array instead. For example, to sign the JWT using the [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken) Node.js package, you need to convert the base64 secret to a byte array.
+The shared secret is located in the **Key** field under **Extension Client Configuration** on your extension’s **Extension Settings** page. The secret is base64 encoded, but some JWT libraries might expect the secret to be a byte array instead. For example, to sign the JWT using the [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken) Node.js package, you need to convert the base64 secret to a byte array.
 
 ```
 const jwt = require('jsonwebtoken')
@@ -140,7 +140,7 @@ The configuration service enables you to store persistent per-channel and per-ex
 
 More importantly, with the configuration service, you do not need to expose your EBS to the extension front end on initial load, eliminating the need for your EBS to scale to support that scenario. In some cases, you can build an extension without an EBS, just by using the configuration service. (You can still build this functionality in your EBS, if you choose.)
 
-You choose whether to use the configuration service in the capabilities section of extension management on the developer site. To make your choice, select one of the options (âNo configurationâ, âCustom/My Own Serviceâ, or âExtension Configuration Serviceâ) on the radio control on that page. Note that the page also controls whether the extension opts into other features such as identity linking and chat injection.
+You choose whether to use the configuration service in the capabilities section of extension management on the developer site. To make your choice, select one of the options (“No configuration”, “Custom/My Own Service”, or “Extension Configuration Service”) on the radio control on that page. Note that the page also controls whether the extension opts into other features such as identity linking and chat injection.
 
 After making your choice, data that is set via either [Set Extension Configuration Segment](https://dev.twitch.tv/docs/api/reference#set-extension-configuration-segment) or the set helper function (see [Helper: Configuration](https://dev.twitch.tv/docs/extensions/reference/#helper-configuration)) will be provided to the extension during bootstrap.
 
@@ -161,8 +161,8 @@ For Extension examples that leverage the configuration service see the [Twitch A
 
 Extensions can choose to use the configuration service and then make a second choice to display without configuration:
 
-* If you donât require configuration, the assumption is that your extension code assumes default values until it is configured. This case is useful if you want to use the configuration service to track broadcaster preferences instead of required settings.
-* If you do require configuration, the extension wonât render until the broadcaster has configured it. In this case, you must specify versions of the broadcaster and developer configuration segments in two places. First, set the required versions on the Extensions manager [Capabilities](https://dev.twitch.tv/docs/extensions/life-cycle/#capabilities)Â tab. Second, on the extension side, set versions when you set configuration (via the helper method or the API). Note that these two settings are compared when the channel is loaded. If they do not match, the extension will not load.
+* If you don’t require configuration, the assumption is that your extension code assumes default values until it is configured. This case is useful if you want to use the configuration service to track broadcaster preferences instead of required settings.
+* If you do require configuration, the extension won’t render until the broadcaster has configured it. In this case, you must specify versions of the broadcaster and developer configuration segments in two places. First, set the required versions on the Extensions manager [Capabilities](https://dev.twitch.tv/docs/extensions/life-cycle/#capabilities) tab. Second, on the extension side, set versions when you set configuration (via the helper method or the API). Note that these two settings are compared when the channel is loaded. If they do not match, the extension will not load.
 
 ## Managing Extension Secrets
 
@@ -174,7 +174,7 @@ Twitch extension technology relies on a secret shared between the Twitch API and
 
 Both the EBS and Twitch create JWTs.
 
-The EBS should create and sign JWTs with the `external` role to perform API actions. Twitch creates JWTs with other roles, so the EBS can perform user authentication. Both use cases (the `external` role and other roles) use the same secret. (For a discussion of roles, see the â[JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)â section of the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference).)
+The EBS should create and sign JWTs with the `external` role to perform API actions. Twitch creates JWTs with other roles, so the EBS can perform user authentication. Both use cases (the `external` role and other roles) use the same secret. (For a discussion of roles, see the “[JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)” section of the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference).)
 
 ### Creating Secrets
 
@@ -183,9 +183,9 @@ To create a new secret:
 1. Go to the **Settings** page of your extension in the Extensions console.
 2. On the left panel, click **Secret Keys**.
 3. Click **Create New Secret** to generate a new secret key. You will see the following:
-   * **Key** â The secret, base64 encoded.
-   * **Active** â UTC timestamp when the secret becomes active. This allows the secret to propagate through both Twitch servers and the EBS, before you use it.
-   * **Expires** â Timestamp when the secret expires. This is the latest time to use this secret to verify a JWT; the JWT should be discarded after this time.
+   * **Key** — The secret, base64 encoded.
+   * **Active** — UTC timestamp when the secret becomes active. This allows the secret to propagate through both Twitch servers and the EBS, before you use it.
+   * **Expires** — Timestamp when the secret expires. This is the latest time to use this secret to verify a JWT; the JWT should be discarded after this time.
 
 Optionally, you can create new secrets with the [Create Extension Secret](https://dev.twitch.tv/docs/api/reference#create-extension-secret) endpoint.
 
@@ -193,16 +193,16 @@ Note: Each time a new secret is requested, the old one is updated to expire afte
 
 ### Rotating Secrets
 
-To keep your secrets from becoming useless, you must rotate them before they expire. To do so, create a new secret on the extensionâs **Settings** page under **Secret Keys**. The table will update, showing when the previous key will expire and the new key will be active.
+To keep your secrets from becoming useless, you must rotate them before they expire. To do so, create a new secret on the extension’s **Settings** page under **Secret Keys**. The table will update, showing when the previous key will expire and the new key will be active.
 
 Because of the activation delay, you can have multiple secrets active for some (configurable) period of time. For signing, use the active secret with the latest expiration time.
 
 Note: This option is for emergency situations where a secret has been compromised and breaking the extension is preferable to waiting for the secret to cycle.
 
-For a higher level of security, you can rotate secrets programmatically on a scheduled basis. For more information, see the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference/).Â
+For a higher level of security, you can rotate secrets programmatically on a scheduled basis. For more information, see the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference/).
 
 ### Revoking Secrets
 
-At any time, if your secrets are compromised, you can use the **Revoke All Secrets** option on the extensionâs **Settings** page under **Secret Keys**. View this as a kill switch: it immediately deletes all secrets associated with a specified extension.
+At any time, if your secrets are compromised, you can use the **Revoke All Secrets** option on the extension’s **Settings** page under **Secret Keys**. View this as a kill switch: it immediately deletes all secrets associated with a specified extension.
 
 Optionally, you can revoke all secrets by using the [Create Extension Secret](https://dev.twitch.tv/docs/api/reference#create-extension-secret) endpoint, which rotates any current secrets out of service.

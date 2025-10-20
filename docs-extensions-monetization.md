@@ -13,11 +13,11 @@
 
 There are two ways to monetize an Extension:
 
-* **Bits in Extensions** enables developers to offer viewers specific actions and products in exchange for a Bits. Once a broadcaster activates a Bits-enabled Extension on a stream, viewers can perform an action or purchase a product within the Extension, provided the viewerâs account contains enough Bits. If it does not, the Extension can help the viewer buy more Bits by taking the viewer to a separate, external system, that handles Bits purchases.
+* **Bits in Extensions** enables developers to offer viewers specific actions and products in exchange for a Bits. Once a broadcaster activates a Bits-enabled Extension on a stream, viewers can perform an action or purchase a product within the Extension, provided the viewer’s account contains enough Bits. If it does not, the Extension can help the viewer buy more Bits by taking the viewer to a separate, external system, that handles Bits purchases.
 
 Revenue from Bits used in an Extension is shared between the broadcaster and the Extension developer.
 
-* **Subscription status support** allows an Extension to view a userâs subscription status (not subscribed, tier 1, tier 2, or tier 3) for the current channel. In this way, developers can tailor the features they offer to the viewerâs status.
+* **Subscription status support** allows an Extension to view a user’s subscription status (not subscribed, tier 1, tier 2, or tier 3) for the current channel. In this way, developers can tailor the features they offer to the viewer’s status.
 
 Before you can monetize your Extension, you must enable and configure monetization, as described in the next two sections.
 
@@ -52,7 +52,7 @@ On the **Monetization** tab of the Extensions Manager, click **Continue to Onboa
   + Provide the requested personal financial information so we can validate your identity.
   + This section may ask you for additional information. If you get this prompt, please submit a scanned copy of a government ID, such as a passport.
 
-After you provide all requested financial information, the approval process will begin. It can take up to two business days. If you are approved, you will receive a notification email. If not, information is provided in **Extensions Monetization Developer Onboarding** on your broadcaster dashboard. Check there if you donât get approval email within two business days.
+After you provide all requested financial information, the approval process will begin. It can take up to two business days. If you are approved, you will receive a notification email. If not, information is provided in **Extensions Monetization Developer Onboarding** on your broadcaster dashboard. Check there if you don’t get approval email within two business days.
 
 ### Changing Information After Onboarding
 
@@ -92,14 +92,14 @@ If this flag is `false`, you should disable or hide the Bits-in-Extensions featu
 4. If you are a Twitch partner/affiliate, proceed to Step 5. If not, click **Continue to Onboarding**. The other fields on the page are not selectable until you complete onboarding. After you complete onboarding, proceed to Step 5.
 5. Select one or more monetization options:
    * Under **Bits Support**, select **Bits enabled** to enable your extension to offer Bits-enabled products.
-   * Under **Subscription Support**, select **Subscriber support enabled** to enable your Extension to get a viewerâs subscription status.
+   * Under **Subscription Support**, select **Subscriber support enabled** to enable your Extension to get a viewer’s subscription status.
 6. Manage the Bits Product Catalog (see next section). If you enable Bits, you can manage your product catalog inside the Twitch Developer Console.
 
 ## Managing the Bits Product Catalog
 
 ### Introduction
 
-To manage your Bits products, navigate to the [Twitch Developer Console](https://dev.twitch.tv/console/extensions/). Click on any Extension you have already created, navigate to the âMonetizationâ tab, and if you have already enabled Bits Support, you will see a âBits Productsâ section as well. Here, you can view, create, edit, and deprecate products as long as your Extension is enabled and configured for Bits and you are logged into the account that owns your Extension.
+To manage your Bits products, navigate to the [Twitch Developer Console](https://dev.twitch.tv/console/extensions/). Click on any Extension you have already created, navigate to the “Monetization” tab, and if you have already enabled Bits Support, you will see a “Bits Products” section as well. Here, you can view, create, edit, and deprecate products as long as your Extension is enabled and configured for Bits and you are logged into the account that owns your Extension.
 
 If you try to redeem Bits for a product in an Extension which, on your own channel, is in a local or hosted testing state, it will succeed without using your Bits.
 
@@ -145,7 +145,7 @@ Here are the catalog fields:
 | Product Name | Name of your product, to be displayed in your Extension. The maximum length is 255 characters. |
 | SKU | SKU of your product. This must be unique across all your products. It cannot contain white space. The maximum length is 255 characters. *The SKU cannot be changed after saving.* |
 | Amount (in Bits) | Number of Bits for which your product will be exchanged. Valid values: 1 - 10000. |
-| In Development | Toggles whether your product is âin developmentâ and hence not included in the products returned by `getProducts` in production. Default: Yes. |
+| In Development | Toggles whether your product is “in development” and hence not included in the products returned by `getProducts` in production. Default: Yes. |
 | Broadcast | Toggles which Extension instances execute the `onTransactionComplete` callback. For more information, see the table near the end of If the Viewer is Logged In. |
 
 ## Notes on Bits in Extensions
@@ -158,7 +158,7 @@ Normally, an Extension does bootstrapping or initialization operations in the [`
 
 ### Getting Bits-in-Extensions Products
 
-The number of Bits necessary to exchange for a product is a flat rate, regardless of the viewerâs geographical location. To display the amount to the viewer, the Extension helper for Bits-in-Extensions uses the `getProducts` function. You call `getProducts` as part of your Extensionâs initialization process, to get the correct list of products that you will display on your Extensionâs storefront. This helper method returns a promise, which you can use as follows:
+The number of Bits necessary to exchange for a product is a flat rate, regardless of the viewer’s geographical location. To display the amount to the viewer, the Extension helper for Bits-in-Extensions uses the `getProducts` function. You call `getProducts` as part of your Extension’s initialization process, to get the correct list of products that you will display on your Extension’s storefront. This helper method returns a promise, which you can use as follows:
 
 ```
 Twitch.ext.bits.getProducts().then(function(products) {
@@ -181,15 +181,15 @@ Twitch.ext.bits.useBits(productSku);
 
 When `useBits` is invoked, if the viewer is logged in, the Twitch UI displays a dialog, showing:
 
-* The current amount (in Bits) necessary to exchange for the product, even if it does not match what was displayed in the Extension. (The Bits amount could have changed since the Extension loaded the list of products in the userâs browser.)
-* Whether there are enough Bits in the viewerâs account to exchange for the product:
+* The current amount (in Bits) necessary to exchange for the product, even if it does not match what was displayed in the Extension. (The Bits amount could have changed since the Extension loaded the list of products in the user’s browser.)
+* Whether there are enough Bits in the viewer’s account to exchange for the product:
 
-| If â¦ | Then â¦ |
+| If … | Then … |
 | --- | --- |
 | There are enough Bits in the account. | A **Confirm** button is displayed. The dialog shows what the remaining Bits balance will be after the transaction is completed. It also informs users that clicking on the button will share their identity with your Extension. |
 | There are not enough Bits in the account. | No **Confirm** button is displayed. The dialog shows how many more Bits are needed to confirm the transaction. |
 
-* An option to buy more Bits (in a separate system). If a user exercises this option, some time may elapse between the userâs click on an item and the beginning of the transaction. If the user initially does not have enough Bits to exchange for a product, but then buys enough Bits, the **Confirm** button appears in the dialog after the purchase.
+* An option to buy more Bits (in a separate system). If a user exercises this option, some time may elapse between the user’s click on an item and the beginning of the transaction. If the user initially does not have enough Bits to exchange for a product, but then buys enough Bits, the **Confirm** button appears in the dialog after the purchase.
 
 **Note:** Before confirmation, while the dialog UI is open, users are blocked from interacting with the Extension. Clicking anywhere outside the dialog causes the dialog to close and allows the user to interact with the Extension again. Also, users can cancel the flow at any point in the process.
 
@@ -197,7 +197,7 @@ When a user confirms a transaction, the Bits amount displayed in the dialog is l
 
 When processing is completed, a message is sent to your Extension front end through the `onTransactionComplete()` callback:
 
-| If â¦ | Then â¦ |
+| If … | Then … |
 | --- | --- |
 | The product is configured in the catalog to broadcast to all users. | A message is sent to all instances of your Extension running on the channel where the Bits transaction was initiated. |
 | The product is not configured to broadcast to all users. | A message is sent only to instances of your Extension running on the channel where the Bits transaction was initiated and the viewer who initiated the transaction is logged in. |
@@ -208,7 +208,7 @@ If the viewer is not logged in when `useBits` is invoked, the UI indicates that 
 
 ## For More Information
 
-| For â¦ | See â¦ |
+| For … | See … |
 | --- | --- |
 | Current information on Bits pricing | [Cheer with Bits](https://www.twitch.tv/bits) |
 | Bits-related reference information | [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference/) |

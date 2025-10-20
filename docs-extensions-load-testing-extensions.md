@@ -1,9 +1,9 @@
 <!-- source: https://dev.twitch.tv/docs/extensions/load-testing-extensions/ -->
 <!-- downloaded_with: twitch-md-exporter -->
 
-# Load Testing Extensions Using Locust and Elastic BeanstalkÂ
+# Load Testing Extensions Using Locust and Elastic Beanstalk
 
-# Load Testing Extensions Using Locust and Elastic BeanstalkÂ
+# Load Testing Extensions Using Locust and Elastic Beanstalk
 
 > Reviews for chatbot verification continue to be temporarily paused while we revise our processes. Reviews for Extensions, developer organizations, and game ownership have resumed. Thank you for your patience and understanding.
 
@@ -28,8 +28,8 @@ There are three main aspects to setting up EBS testing on AWS.
 
 To set up Locust:
 
-1. Create a new t2 micro âAmazon Linux AMI 2018.03.0â instance and log into it.
-2. Install the [Elastic Beanstalk CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html):Â   
+1. Create a new t2 micro “Amazon Linux AMI 2018.03.0” instance and log into it.
+2. Install the [Elastic Beanstalk CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html):   
    `pip install awsebcli --upgrade --user`
 3. [Configure your CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html#cli-quick-configuration):  
    `aws configure`
@@ -75,24 +75,24 @@ To set up Locust:
 
 Once you have accomplished the previous steps, continue in the directory where you cloned the sample code. All the EB commands that follow must be run in this directory:
 
-1. Navigate to the directory `eb-locustio-sample`.Â
-2. Initialize the directory for use with the EB CLI by running the following command:Â   
+1. Navigate to the directory `eb-locustio-sample`.
+2. Initialize the directory for use with the EB CLI by running the following command:   
    `eb init -r <region> -p "Java 8"`  
-   Replace <region> with a region identifier such as us-west-2. For a full list of region identifiers, seeÂ [Regions and Endpoints](https://docs.amazonaws.cn/en_us/general/latest/gr/rande.html#elasticbeanstalk_region).
+   Replace <region> with a region identifier such as us-west-2. For a full list of region identifiers, see [Regions and Endpoints](https://docs.amazonaws.cn/en_us/general/latest/gr/rande.html#elasticbeanstalk_region).
 
-Alternatively, start interactive mode by running `eb init`, then following this procedure:Â
+Alternatively, start interactive mode by running `eb init`, then following this procedure:
 
 1. Pick a region from the list.
 2. Choose **Create New Application**.
 3. Type a name for the application.
-4. When you are asked, â*It appears you are using Python. Is this correct?â* choose **No**.
+4. When you are asked, “*It appears you are using Python. Is this correct?”* choose **No**.
 5. For platform, choose **Java**.
 6. For the platform version, choose **Java 8**.
-7. When you are asked, â*Do you want to set up SSH for your instances?â* choose **No**.  
+7. When you are asked, “*Do you want to set up SSH for your instances?”* choose **No**.  
    **Note***:* If you choose to enable SSH and do not already have an SSH key stored on AWS, the command `ssh-keygen` must be available on the path as it is used by the EB CLI to generate the SSH key to be used.
 8. Create your load generation environment by running the following command. Replace <Test URL*>* with the URL of the web app that you want to test.  
-   `**eb create <env-name> -i c4.large --scale 1 --envvars TARGET_URL=<Test-URL> --instance_profile aws-elasticbeanstalk-locust-role**`Â   
-   **Note:** The scale CLI parameter shown previously here can be used to spin up more instances that can run as slaves to a master instance and provide higher throughput as needed for your testing needs. More details can be read in the â[Scaling your Load Tests](https://docs.google.com/document/d/1HNzz9N17fhB_E06fEW5JKHHHq3VD15o_gwubgyXJEpE/edit#heading=h.2hzx3yowgb2)â section.Â
+   `**eb create <env-name> -i c4.large --scale 1 --envvars TARGET_URL=<Test-URL> --instance_profile aws-elasticbeanstalk-locust-role**`   
+   **Note:** The scale CLI parameter shown previously here can be used to spin up more instances that can run as slaves to a master instance and provide higher throughput as needed for your testing needs. More details can be read in the “[Scaling your Load Tests](https://docs.google.com/document/d/1HNzz9N17fhB_E06fEW5JKHHHq3VD15o_gwubgyXJEpE/edit#heading=h.2hzx3yowgb2)” section.
 9. Type a name for the environment.
 10. Type the CNAME prefix that you want to use for this environment.
 
@@ -100,7 +100,7 @@ After the environment has been created, the logs will indicate the URL for the a
 
 ### Run your Locust test
 
-Locust is a python script based framework for writing tests. If you would like to learn more about writing tests using Locust, see [Writing a locustfile](https://docs.locust.io/en/latest/writing-a-locustfile.html). The sample code you cloned previously includes a sample test definition that tests the root of the provided test URL every 45-50 milliseconds. We are now going to use a test definition better suited to testing your EBS.Â
+Locust is a python script based framework for writing tests. If you would like to learn more about writing tests using Locust, see [Writing a locustfile](https://docs.locust.io/en/latest/writing-a-locustfile.html). The sample code you cloned previously includes a sample test definition that tests the root of the provided test URL every 45-50 milliseconds. We are now going to use a test definition better suited to testing your EBS.
 
 1. Navigate to the folder where you cloned the sample code.
 2. Replace the `[locustfile.py](https://github.com/awslabs/eb-locustio-sample/blob/master/locustfile.py)` file with the following:
@@ -134,11 +134,9 @@ Locust is a python script based framework for writing tests. If you would like t
 You can scale out your environment to more than one EC2 instance:
 
 1. Navigate to the folder where you cloned the sample code.
-2. Open the configuration file in the default editor by runningÂ `eb config`.
+2. Open the configuration file in the default editor by running `eb config`.
 3. Under the `aws:elasticbeanstalk:command` namespace, set the `BatchSize` to 100.
 4. Save the configuration file, and exit the editor to start the environment update.
 5. After the update completes, run `eb scale <number of instances>`. Replace *<*number of instances*>* with the number of EC2 instances that you want the environment to scale out to.
 6. After the additional instances have been added, run `eb deploy --staged`. Since Locust requires a single master, this step ensures that a single instance is selected as master after the environment has scaled out.
 7. To open the [Locust](https://locust.io/) dashboard and start your tests, in a web browser go to the URL you noted in Step 8 of the setup procedure.
-
-Â

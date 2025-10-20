@@ -9,9 +9,9 @@
 
 > As of July 9th 2024, there is no longer a requirement to have an Apple Developer account, or fill out the "iOS Allowlist Request" form, to allow an Extension to work on the iOS version of the Twitch app. All mobile Extensions, existing and new, are available on iOS and Android without additional requirements in the submission process.
 
-Monetization can be an important component of a Twitch Extension, ensuring developers can continue to iterate on great experiences while also providing streamers with additional revenue mechanisms. By effectively implementing Twitchâs built-in monetization features, you can create a successful flywheel involving all aspects of the community; viewers receive rewarding interactions, streamers gain enhanced content and Bits revenue, and developers earn a share of the Bits revenue that can contribute to future development. This guide explores advanced strategies for optimizing this revenue opportunity.
+Monetization can be an important component of a Twitch Extension, ensuring developers can continue to iterate on great experiences while also providing streamers with additional revenue mechanisms. By effectively implementing Twitch’s built-in monetization features, you can create a successful flywheel involving all aspects of the community; viewers receive rewarding interactions, streamers gain enhanced content and Bits revenue, and developers earn a share of the Bits revenue that can contribute to future development. This guide explores advanced strategies for optimizing this revenue opportunity.
 
-Extensions provide a blank canvas for interactivity and can greatly add to a creatorâs stream through personalized interactions, celebrating key moments, and collaboration. Bits, in particular, offer a low-friction way for viewers to directly support the streamer and engage via your Extension in a meaningful way. A thoughtful monetization strategy is more than just a way to send Bits; itâs a core part of the user experience. A well-designed Bits experience can provide repeatability and retention for Twitch viewers who want to contribute to a streamerâs content.
+Extensions provide a blank canvas for interactivity and can greatly add to a creator’s stream through personalized interactions, celebrating key moments, and collaboration. Bits, in particular, offer a low-friction way for viewers to directly support the streamer and engage via your Extension in a meaningful way. A thoughtful monetization strategy is more than just a way to send Bits; it’s a core part of the user experience. A well-designed Bits experience can provide repeatability and retention for Twitch viewers who want to contribute to a streamer’s content.
 
 ## Strategies for Bits Revenue
 
@@ -19,7 +19,7 @@ Iterating beyond simple effects for Bits can be challenging. Here are a few tech
 
 ### **Default Configurations: Bits Usage at Activation**
 
-Streamers often activate Extensions, but can easily delay or forget to configure them. Default configurations ensure that Extensions are functional and monetizable from the moment itâs activated.
+Streamers often activate Extensions, but can easily delay or forget to configure them. Default configurations ensure that Extensions are functional and monetizable from the moment it’s activated.
 
 To help streamers get started quickly with engagement and monetization, provide some interactions that are immediately available for viewers. This approach prevents an unusable, un-configured Extension experience and allows an audience to begin supporting a streamer through the Extension with Bits. Default interactions also serve as the catalyst for streamers to later explore and customize their settings to meet their needs.
 
@@ -35,7 +35,7 @@ Scarcity and exclusivity are powerful psychological drivers in commerce, and the
 Regularly introduce new, time-limited items, effects, or abilities. These can be tied to:
 
 * **Real-world events**: Holidays, seasons, or major gaming launches.
-* **Channel events**: A streamerâs birthday, anniversary, or subscriber milestone.
+* **Channel events**: A streamer’s birthday, anniversary, or subscriber milestone.
 * **Flash sales**: Short, unexpected promotions announced during a stream. This strategy gives viewers a reason to check back frequently and spend Bits before an opportunity disappears.
 
 ### **Streamer-activated Sales: Discounts Incentivize Interaction**
@@ -65,7 +65,7 @@ Here are a couple of considerations when designing subscription-based features f
 * **Tiered Benefits**: Offer different perks for Tier 1, Tier 2, and Tier 3 subscribers. For example:
 * **Tier 1**: Access to a subscriber-only color in the extension.
 * **Tier 2**: A monthly free use of a premium Bits interaction.
-* **Tier 3**: Their name highlighted on a permanent âVIPâ board within the extension.
+* **Tier 3**: Their name highlighted on a permanent “VIP” board within the extension.
 * **Clear Communication**: Always clearly label which features are available to subscribers and at which tier. This manages viewer and streamer expectations and acts as an incentive to subscribe.
 
 By thoughtfully implementing these strategies for both Bits and subscriptions, you can create a robust monetization model that benefits everyone in the Twitch community.

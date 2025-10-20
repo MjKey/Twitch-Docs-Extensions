@@ -15,14 +15,14 @@ With a large variety of Extensions being submitted, adoption of an Extension can
 
 When creating an Extension, keep in mind the flow broadcasters will follow the first time they use it. Following is a list of ways that you can simplify your configuration to increase adoption and speed up the review time of your Extension:
 
-* Complete a quality assurance pass on your Extension. The more you do to ensure that the setup and usage of your Extension is a smooth experience, the quicker the reviewer can get through the review and help you release your Extension.Â
+* Complete a quality assurance pass on your Extension. The more you do to ensure that the setup and usage of your Extension is a smooth experience, the quicker the reviewer can get through the review and help you release your Extension.
   + Make sure the configuration page can be saved successfully and the Extension can be activated.
   + Once activated check that the Extension loads when activated on a channel.
-  + Complete some functionality flows and make sure they donât cause the user to become stuck at a certain page, or crash the Extension.
+  + Complete some functionality flows and make sure they don’t cause the user to become stuck at a certain page, or crash the Extension.
   + Consider asking a friend or colleague that is unfamiliar with the Extension to run through the experience to see if they understand the purpose of the Extension and can navigate the flow.
 * While it is required to provide a review channel link, you are not required to have your review channel live while waiting for your review to be complete. Extensions that allow the broadcaster to successfully configure the Extension with no use of an external application or game data connection do not require a continuously live review channel. Panel-only Extensions also do not require a continuously live review channel. If your Extension requires a specific game environment or backend service to be live for it to function, please provide your availability for review times within 9AM - 5PM PT in the Walkthrough Guide and Change Log. We will reach out and request another review time if we find that your review channel is not live at the time of the review.
-* To improve the safety of the Twitch community regarding Content Security Policy (CSP) directives we added a new policy. Extensions developers must now set three new fields in the metadata of their Extension, âAllowlist for Image Domainsâ, âAllowlist for Media Domainsâ, and âAllowlist for URL Fetching Domainsâ. These fields will be used to define the allowed domains in the [CSP directives](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy). Here are some examples that would be acceptable for domain allowlisting:
-  + Public Hosted Site / Shared Hosting: when using AWSâs S3 the following URL would not be valid `https://s3.us-west-2.amazonaws.com/` as it applies to every S3 bucket available. However, if you include your unique bucket name, in any format accepted by the service (such as `https://s3.us-west-2.amazonaws.com/mybucket/` or `https://my-bucket.s3.us-west-2.amazonaws.com/`) they would be allowable.
+* To improve the safety of the Twitch community regarding Content Security Policy (CSP) directives we added a new policy. Extensions developers must now set three new fields in the metadata of their Extension, “Allowlist for Image Domains”, “Allowlist for Media Domains”, and “Allowlist for URL Fetching Domains”. These fields will be used to define the allowed domains in the [CSP directives](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy). Here are some examples that would be acceptable for domain allowlisting:
+  + Public Hosted Site / Shared Hosting: when using AWS’s S3 the following URL would not be valid `https://s3.us-west-2.amazonaws.com/` as it applies to every S3 bucket available. However, if you include your unique bucket name, in any format accepted by the service (such as `https://s3.us-west-2.amazonaws.com/mybucket/` or `https://my-bucket.s3.us-west-2.amazonaws.com/`) they would be allowable.
   + Private URL: `https://www.myextension.com`
 
 ## Template for a helpful Walkthrough Guide and Change Log
@@ -31,7 +31,7 @@ When submitting your Extension for review, you are required to submit a review c
 
 ***[Information regarding backend allowlists, source code, game/app requirements for review, and/or test account details if account is required]***
 
-This information is essential for the review team to complete your review in a timely manner. An example of the âsource codeâ information needed is what technology/language your code is written in and if your code is not human-readable (i.e. obfuscated, minified, etc.) Please note: if your Extension does not contain human-readable code, please use [this form](https://forms.gle/pNcNjp7ZBA8G6hDs9) to submit your source code. If your Extension does not rely on any of these details, please make a note of this in the Walkthrough Guide and Change Log.Â
+This information is essential for the review team to complete your review in a timely manner. An example of the “source code” information needed is what technology/language your code is written in and if your code is not human-readable (i.e. obfuscated, minified, etc.) Please note: if your Extension does not contain human-readable code, please use [this form](https://forms.gle/pNcNjp7ZBA8G6hDs9) to submit your source code. If your Extension does not rely on any of these details, please make a note of this in the Walkthrough Guide and Change Log.
 
 ***[Changelog v X.X]***
 
@@ -40,56 +40,56 @@ This should be the changelog of the current version of your Extension in review.
 * Change 1
 * Change 2
 * Change 3
-* And so onâ¦
+* And so on…
 
 ***[Steps for Testing the Extension]***
 
-This should be the steps of testing all of your Extensionâs functionality and features. Please note: if any of these steps are not intuitive for the broadcaster, the broadcaster may not be able to set up your Extension for use.
+This should be the steps of testing all of your Extension’s functionality and features. Please note: if any of these steps are not intuitive for the broadcaster, the broadcaster may not be able to set up your Extension for use.
 
 1. Step 1
 2. Step 2
 3. Step 3
-4. And so onâ¦
+4. And so on…
 
 ***[Optional: Video walkthrough of Extension configuration and viewer interaction]***
 
-This should be a simple walkthrough of the Extension from configuration to viewerâs experience. The video can be hosted on any public video hosting site.
+This should be a simple walkthrough of the Extension from configuration to viewer’s experience. The video can be hosted on any public video hosting site.
 
-***[Optional: Developerâs Live Review Channel Times]***
+***[Optional: Developer’s Live Review Channel Times]***
 
 This should be a block of time that you can make sure to be actively streaming on your channel with the correct Extension version enabled. If you do not provide these times, or if our team cannot perform your Extension review in the time you provided, our review team will reach out to get your availability.
 
 ***[Optional: Additional information for the review team]***
 
-This should be any additional information that you think is essential for the review team to be able to complete your Extension review that hasnât been covered with the above topics.
+This should be any additional information that you think is essential for the review team to be able to complete your Extension review that hasn’t been covered with the above topics.
 
 * Info 1
 * Info 2
 * Info 3
-* And so onâ¦
+* And so on…
 
 ## Extensions and offsite links
 
-If a linkout directly enhances the experience of an Extensionâs functionality or compliments content or data found in your Extension, it can be a great option. However, in order to pass policy review, there are a few things that you should not include in your linkouts:
+If a linkout directly enhances the experience of an Extension’s functionality or compliments content or data found in your Extension, it can be a great option. However, in order to pass policy review, there are a few things that you should not include in your linkouts:
 
 * A landing page that has a call to action.  
-  A call to action is referring to buttons or text that encourages users to do something such as: sign up, download, or register.Â
+  A call to action is referring to buttons or text that encourages users to do something such as: sign up, download, or register.
 * A linkout to a social media website.
 * A link to a site that is a competitor of Twitch.
 * An advertising or sponsorship related page.
-* A page whose content is unrelated to the Extensionâs functionality.
+* A page whose content is unrelated to the Extension’s functionality.
 
 We believe that if you can bring in more functionality and information through the Extension UI itself, you can create a more seamless viewer experience. This also ends up being a better outcome for streamers who are trying to maintain viewer numbers and channel engagement.
 
 ## How to write a great description
 
-A great Extension description is simple and straight to the point. However, there are a few key things itâs important include in your Extension description. Broadcasters need to know why they should install your Extension and what to expect when using your Extension.
+A great Extension description is simple and straight to the point. However, there are a few key things it’s important include in your Extension description. Broadcasters need to know why they should install your Extension and what to expect when using your Extension.
 
-* The foundation of your description should be a quick explanation of the core functionality it provides and the purpose your Extension serves.Â
-* Focus on why a broadcaster should be excited to add this Extension to their list of favorite Extensions.Â
-* If there is any functionality that may not be in the actual Extension yet, or may have been removed since the description was written, make sure that your description is updated.Â
+* The foundation of your description should be a quick explanation of the core functionality it provides and the purpose your Extension serves.
+* Focus on why a broadcaster should be excited to add this Extension to their list of favorite Extensions.
+* If there is any functionality that may not be in the actual Extension yet, or may have been removed since the description was written, make sure that your description is updated.
 * If your Extension has chat interaction functionality enabled and implemented, you will need to make sure that you clearly define in your Extension how it will be interacting with chat.
-* If your Extension does not have any chat interaction functionality implemented, even if it is enabled, disable the âHas Chatâ checkbox so the broadcaster isnât alerted to chat functionality that doesnât really exist.
+* If your Extension does not have any chat interaction functionality implemented, even if it is enabled, disable the “Has Chat” checkbox so the broadcaster isn’t alerted to chat functionality that doesn’t really exist.
 * If your Extension has Bits functionality, you are not required to explain how the Bits exchange will work within your Extension. However, we recommend that you indicate somewhere that Bits are used so that the broadcaster is aware. If you do plan on mentioning Bits within your description, or any other part of your Extension, be sure that you are following the [Bits in Extensions policies](https://dev.twitch.tv/docs/extensions/guidelines-and-policies/#6-bits-in-extensions), [Bits Acceptable Use policies](https://www.twitch.tv/p/legal/bits-acceptable-use/), and the Bits in Extension Best Practices.
 
 Here is an example of a great Extension description to use for a reference:
@@ -113,25 +113,25 @@ Ways that you can make configuration intuitive include:
 
 ## Branding and emotes
 
-Everyone wants to make sure that they are getting credit for the hard work they do, and Twitch is no exception. It is best to steer clear of using Twitch-branded content, such as the Twitch Glitch, Twitch Logo, or Twitchâs global Emotes in your Extension. If you have original images or emotes, we would be happy to see those included in an Extension to make viewer engagement more personal and exciting.
+Everyone wants to make sure that they are getting credit for the hard work they do, and Twitch is no exception. It is best to steer clear of using Twitch-branded content, such as the Twitch Glitch, Twitch Logo, or Twitch’s global Emotes in your Extension. If you have original images or emotes, we would be happy to see those included in an Extension to make viewer engagement more personal and exciting.
 
 For more information about what content specifically is not allowed within your Extension, review our [Guidelines and Policies](https://dev.twitch.tv/docs/extensions/guidelines-and-policies).
 
 ## Content in Extensions
 
-Extensions help create opportunities for broadcasters to interact with their audience and provide a wide range of added functionality. The following guidelines will help developers find the right type of anchor for their Extensionâs functionality:
+Extensions help create opportunities for broadcasters to interact with their audience and provide a wide range of added functionality. The following guidelines will help developers find the right type of anchor for their Extension’s functionality:
 
 **Overlay**: We want experiences in the overlay type to be interactive and/or content-enhancing for the stream. Below we have provided a list of expected functionality for a global overlay Extension and an example of each. A global overlay Extension is any Extension that can be installed on any Twitch channel (i.e. it does not specify a broadcaster allowlist).
 
 * **Change the outcome of what is happening on the screen/stream**
-  + Allowing the players to make Mario run faster while playing âSuper Mario Brosâ
+  + Allowing the players to make Mario run faster while playing “Super Mario Bros”
   + Stream interaction via voting to change the outcome of what is happening on the stream
 * **Enhances the content on the stream**
   + Providing more information about the game being played such as live stats for a tournament, or information about cards that are displayed on screen in a Hearthstone match
 * **Interact with the Extension**
   + Having the user click on the stream to have hearts, claps, or stickers appear for the broadcaster and other viewers to see
 * **Requires the full video space based on the Extension/users interactions**
-  + Showing the broadcaster âheatmap dataâ for where users are clicking on the video player
+  + Showing the broadcaster “heatmap data” for where users are clicking on the video player
   + Displaying captions from the stream audio to increase the accessibility for the viewers
 
 **Component**: Should display information related to or relevant to what is happening on the stream.
@@ -169,16 +169,16 @@ We believe that utilizing one of these options will create less confusion for vi
 Extensions that enable users to generate their own content creates exciting new ways for broadcasters to interact with their community. For these Extensions, we strongly recommend implementing the following features to provide a safer experience for broadcasters and engaged viewers. To help assist with implementing these safety parameters, Twitch offers [Moderation APIs](https://dev.twitch.tv/docs/api/reference/#get-moderators).
 
 * **Authentication** - Ask the user to grant authentication permissions before being able to submit any content through the Extension
-* **Attribution** -Â  Any content, submitted by a viewer through your extension, that will be shown to the broadcaster or other viewers on the channel should have the Twitch username of the submitter clearly displayed. This is so that the moderators can take action if necessary.
-* **Chat Ban Support** - Any chat bans or timeouts for a viewer on the broadcasterâs channel should be honored by the extension. Any banned or suspended viewer should not be permitted to submit content that will be shown to the broadcaster or other viewers on the channel.
+* **Attribution** -  Any content, submitted by a viewer through your extension, that will be shown to the broadcaster or other viewers on the channel should have the Twitch username of the submitter clearly displayed. This is so that the moderators can take action if necessary.
+* **Chat Ban Support** - Any chat bans or timeouts for a viewer on the broadcaster’s channel should be honored by the extension. Any banned or suspended viewer should not be permitted to submit content that will be shown to the broadcaster or other viewers on the channel.
 * **Banned User Content Removal** - If a user is banned, all of their content that can be seen by other users and has been submitted through the Extension should be removed. If the user is timed out the content they submitted through the Extension does not need to be removed.
-* **Enforcement Filtering** - All text content submitted through the Extension must also pass through the enforcement endpoint which will determine if the submitted content meets the channelâs AutoMod requirements.
+* **Enforcement Filtering** - All text content submitted through the Extension must also pass through the enforcement endpoint which will determine if the submitted content meets the channel’s AutoMod requirements.
 * **Retroactive Manual Removal** - Moderators should be able to remove any content that has been submitted through the Extension.
 * **Proactive Review** - If your Extension allows content submitted by a viewer to be shown to the broadcaster or other viewers on the channel, it should provide an option for the broadcaster and/or their moderators to approve or deny the content submission before it is seen by other viewers.
 * **Content History** - All user-generated content being submitted through the Extension should be posted to chat. For information on the chat API click [here](https://blog.twitch.tv/extensions-capabilities-in-twitch-chat-2ecbd53764d9).
 
 ## Requesting user permissions
 
-Requesting users to share their ID and grant permissions to your Extension might be necessary for users to use all or some of your Extensionâs functionality. Keep in mind that user privacy is a big deal and some users may be hesitant to grant permissions to something that they are unfamiliar with.
+Requesting users to share their ID and grant permissions to your Extension might be necessary for users to use all or some of your Extension’s functionality. Keep in mind that user privacy is a big deal and some users may be hesitant to grant permissions to something that they are unfamiliar with.
 
 In order for users to understand why they are being asked for permissions within your Extension, we recommend that you only request the permissions you need at the time that you need them. This way users should have a better idea of what their ID is needed for and might feel more comfortable sharing their ID.

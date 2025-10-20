@@ -42,15 +42,15 @@ Being a webpage, an extension can do almost anything you can already do on the w
 | User | Stream |
 | --- | --- |
 | [Posting in Chat] | [Read Information about the Game and Video] [Twitch.ext.onContext] |
-| [Follow Channels][Twitch.ext.actions.followChannel] | [Get the userâs Language] [Client Query Parameters] |
-| [Get Subscription Status][isSubscriptionStatusAvailable] | Â |
-| [Microtransactions] | Â |
+| [Follow Channels][Twitch.ext.actions.followChannel] | [Get the user’s Language] [Client Query Parameters] |
+| [Get Subscription Status][isSubscriptionStatusAvailable] |  |
+| [Microtransactions] |  |
 
 ## Build your first Extension
 
-Itâs easier than you might think to make a simple Twitch Extension. Extensions are simply webpages, and the only basic requirement is to import the Extension Helper.
+It’s easier than you might think to make a simple Twitch Extension. Extensions are simply webpages, and the only basic requirement is to import the Extension Helper.
 
-Hereâs an extension that just says âHello, world!â:
+Here’s an extension that just says ‘Hello, world!’:
 
 ```
 <!DOCTYPE HTML>
@@ -76,7 +76,7 @@ Configuring an Extension requires a few steps:
 | --- |
 | Console > Start Extension |
 
-* Pick a type for your Extension. For this example, weâll use a Panel Extension.
+* Pick a type for your Extension. For this example, we’ll use a Panel Extension.
 
 |  |
 | --- |
@@ -90,7 +90,7 @@ Configuring an Extension requires a few steps:
 
 * After filling in the optional fields, click **Create Extension Version**. You now have an extension!
 * Click **View on Twitch and Install** to add your extension to your channel. The config window should be blank.
-* Close the config window and click the **Activate** button on your extension. Choose a slot for the extension. Now itâs added to your channel!
+* Close the config window and click the **Activate** button on your extension. Choose a slot for the extension. Now it’s added to your channel!
 
 Extensions needs to know what the starting point is for your panel. Set the `Panel Viewer Path` to `index.html` (the name of our panel HTML file).
 
@@ -104,13 +104,13 @@ When you send Twitch an Extension, you need to bundle the Extension files into a
 
 To upload your zip file to Twitch, choose **Files > Upload Version in Assets > Choose File**. Then click the purple **Upload** button at the bottom.
 
-Now weâre ready to move to Hosted Test. Click **Next Step** in the top right, click **Move To Hosted Test**, and confirm your choice.
+Now we’re ready to move to Hosted Test. Click **Next Step** in the top right, click **Move To Hosted Test**, and confirm your choice.
 
-If you go to your Twitch channel now, youâll see your Extension!
+If you go to your Twitch channel now, you’ll see your Extension!
 
 ![Hello world!](https://dev.twitch.tv/docs/assets/uploads/hello-world-extension-image.png)
 
-Unless youâre in dark mode, in which case the black text wonât show up against the black background. To fix that, repeat the previous steps, this time changing the text color.  
+Unless you’re in dark mode, in which case the black text won’t show up against the black background. To fix that, repeat the previous steps, this time changing the text color.  
   
 ![Hello world! in dark mode](https://dev.twitch.tv/docs/assets/uploads/hello-world-extension-image-dark.png)
 
@@ -118,11 +118,11 @@ Unless youâre in dark mode, in which case the black text wonât show up
 
 The easiest way to develop your extension is probably to use the `Local Test` function. This points Twitch Extensions to your local computer, letting you develop and update Extensions on the fly, while seeing the results in Twitch.
 
-By default, your base URI, where we look for the extensions files, is set to `https://localhost:8080/`. Note the `https` in this URL. Because Twitch is served over HTTPS, your browser will reject the extension unless itâs also served over HTTPS. Depending on your operating system, convincing your browser your extension is safe can be a bit tricky.
+By default, your base URI, where we look for the extensions files, is set to `https://localhost:8080/`. Note the `https` in this URL. Because Twitch is served over HTTPS, your browser will reject the extension unless it’s also served over HTTPS. Depending on your operating system, convincing your browser your extension is safe can be a bit tricky.
 
 ### HTTPS on `localhost:` the easy way
 
-Technically speaking, HTTPS doesnât make a lot of sense when it comes to loading your local extension. HTTPS encrypts information in transit as it goes over the internet and makes it secure, but if youâre just communicating from your local machine to your local machine thereâs not really anyone who could intercept and decrypt it. As a result, a few browsers either accept locally hosted content as though it were HTTPS, or have a flag to do so.
+Technically speaking, HTTPS doesn’t make a lot of sense when it comes to loading your local extension. HTTPS encrypts information in transit as it goes over the internet and makes it secure, but if you’re just communicating from your local machine to your local machine there’s not really anyone who could intercept and decrypt it. As a result, a few browsers either accept locally hosted content as though it were HTTPS, or have a flag to do so.
 
 We recommend using Google Chrome. In the browser, enable the flag `allow insecure localhost`. To enable this flag, navigate to: `chrome://flags/#allow-insecure-localhost` and restarting your browser.
 
@@ -135,13 +135,13 @@ python3 -m http.server     # python 3
 python -m SimpleHTTPServer # python 2
 ```
 
-Then, change your base URI in the **Asset Hosting**Â page of your control panel from `https://localhost:8080` to `http://localhost:8080`.
+Then, change your base URI in the **Asset Hosting** page of your control panel from `https://localhost:8080` to `http://localhost:8080`.
 
 Now you can skip over the hard way and congratulate yourself on a job well done.
 
 ### HTTPS on `localhost`: the hard way
 
-We recommend using a tool called [`mkcert`](https://github.com/FiloSottile/mkcert), which will create and install an HTTPS certificate. After you installÂ `mkcert`, generate a certificate for HTTPS:
+We recommend using a tool called [`mkcert`](https://github.com/FiloSottile/mkcert), which will create and install an HTTPS certificate. After you install `mkcert`, generate a certificate for HTTPS:
 
 ```
 # if you have the Go programming language installed, you
@@ -204,7 +204,7 @@ To be sure, edit the page and then refresh. You can also click the little arrow 
 
 ### Build an Extension with Create React-App
 
-Since extensions are such front-end heavy applications, itâs common to use modern frontend libraries like React. While these instructions are specific to React, they should extrapolate to other similar frameworks. For this section, please already have extension set to `Local Test`.
+Since extensions are such front-end heavy applications, it’s common to use modern frontend libraries like React. While these instructions are specific to React, they should extrapolate to other similar frameworks. For this section, please already have extension set to `Local Test`.
 
 All you need to start is a working [`yarn`](https://yarnpkg.com/en/docs/getting-started) installation, then you can run [`create-react-app`](https://yarnpkg.com/en/docs/getting-started):
 
@@ -212,13 +212,13 @@ All you need to start is a working [`yarn`](https://yarnpkg.com/en/docs/getting-
 yarn create react-app example-extension
 ```
 
-This should take a little while as React gets your development environment set up.Â
+This should take a little while as React gets your development environment set up.
 
-If youâre unfamiliar with `create-react-app`, it might be worth running `yarn start` in the directory [`yarn`](https://yarnpkg.com/en/docs/getting-started) created. This will launch a server based on the react code in `src/`. Any code changes in `src/` will cause live changes to the page `create-react-app` just opened. Youâll want to close it before continuing to the next steps.
+If you’re unfamiliar with `create-react-app`, it might be worth running `yarn start` in the directory [`yarn`](https://yarnpkg.com/en/docs/getting-started) created. This will launch a server based on the react code in `src/`. Any code changes in `src/` will cause live changes to the page `create-react-app` just opened. You’ll want to close it before continuing to the next steps.
 
 There are two things we need to do to make this work with Extensions. First, we need to add the Extension Helper, then we need to add HTTPS support to our `create-react-app` install.
 
-To add the Extension Helper, just add the `extension helper` script to `public/index.html`Â between `<body>` tags:
+To add the Extension Helper, just add the `extension helper` script to `public/index.html` between `<body>` tags:
 
 ```
 <!-- ... -->
@@ -231,7 +231,7 @@ To add the Extension Helper, just add the `extension helper` script to `public/i
 
 Next, set up HTTPS. You can avoid this step in Google Chrome by setting a flag as described previously. If you do that, you can run `yarn start` now.
 
-Youâll find install instructions for `mkcert` on its Github page.
+You’ll find install instructions for `mkcert` on its Github page.
 
 Save the following script as `install_cert.sh`:
 
@@ -245,12 +245,12 @@ cat cert.pem key.pem > node_modules/webpack-dev-server/ssl/server.pem
 rm cert.pem key.pem
 ```
 
-Next, make some modifications toÂ `package.json` to:
+Next, make some modifications to `package.json` to:
 
 * Run this script to configure HTTPS for anyone who uses your project.
 * Require HTTPS on start.
 
-Modify the `scripts`Â part of your `package.json` to modify `start`Â and add `postinstall`Â as shown:
+Modify the `scripts` part of your `package.json` to modify `start` and add `postinstall` as shown:
 
 ```
 // ...
@@ -261,7 +261,7 @@ Modify the `scripts`Â part of your `package.json` to modify `start`Â and add
 // ...
 ```
 
-Note that `PORT=8080` changes the server to be served at `https://localhost:8080`, the default is `https://localhost:3000`. You can omit this, but youâll need to change your Base URI.
+Note that `PORT=8080` changes the server to be served at `https://localhost:8080`, the default is `https://localhost:3000`. You can omit this, but you’ll need to change your Base URI.
 
 Finally, run `yarn postinstall` to install your certificates, and `yarn start` to start the server.
 
@@ -295,7 +295,7 @@ ga('set', 'anonymizeIp', true);
 
 With an Extension, you just need to add this to a file and import it. For example, if you had this saved as `analytics.js`, you might import it into your page with `<script src="analytics.js"></script>`.
 
-If youâre using a more elaborate Javascript setup with a bundler, you can add it to any of your Javascript, such as `src/App.js`.
+If you’re using a more elaborate Javascript setup with a bundler, you can add it to any of your Javascript, such as `src/App.js`.
 
 The Google Analytics script just inserts a `<script async='https://www.google-analytics.com/analytics.js'></script>`. You might wish to add this to your HTML directly, and instead call the `ga()` functions in your own javascript bundle.
 
@@ -303,7 +303,7 @@ The Google Analytics script just inserts a `<script async='https://www.google-an
 
 Typically, an extension cannot load fonts outside of a Twitch Extension. This helps to prevent sneaky font attacks.
 
-HoweverÂ [Google WebFonts](https://fonts.google.com) is allowed. Both of the forms allowed by Google WebFonts will work:
+However [Google WebFonts](https://fonts.google.com) is allowed. Both of the forms allowed by Google WebFonts will work:
 
 ```
 <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
@@ -323,7 +323,7 @@ Twitch Extensions can use PubSub to push out real time notifications to all exte
 
 ### Bits Support
 
-The Bits Support config allows this extension to use APIs to request bits from the user via the `Twitch.ext.bits`Â Javascript APIs.
+The Bits Support config allows this extension to use APIs to request bits from the user via the `Twitch.ext.bits` Javascript APIs.
 
 ### Base URI
 
@@ -337,7 +337,7 @@ The Panel Viewer Path is the path that will be loaded when a Panel Extension is 
 
 ### Panel Height
 
-The Panel Height is the height in pixels of this extension when displayed as a Panel Extension on a broadcasterâs channel.
+The Panel Height is the height in pixels of this extension when displayed as a Panel Extension on a broadcaster’s channel.
 
 ### Config Path
 
@@ -349,13 +349,13 @@ The Live Config Path is the path that will be loaded when the extension is viewe
 
 ### Type of Extension
 
-The Type of Extension configuration field allows you to select how you want your Extension to be displayed. If an Extension type is not picked here, a user of your Extension will not be able to use it in that way. For example, if the âPanelâ Extension type is not picked, a user of this extension will not be able to activate it as a Panel Extension.
+The Type of Extension configuration field allows you to select how you want your Extension to be displayed. If an Extension type is not picked here, a user of your Extension will not be able to use it in that way. For example, if the ‘Panel’ Extension type is not picked, a user of this extension will not be able to activate it as a Panel Extension.
 
 ## Identity
 
 ### Opaque Identifier
 
-Initially, an extension does not have access to the identity of the user that is using it. `Twitch.ext.onAuthorized`Â will return a special kind of `userId` called an Opaque Identifier. Opaque Identifiers come in two types:
+Initially, an extension does not have access to the identity of the user that is using it. `Twitch.ext.onAuthorized` will return a special kind of `userId` called an Opaque Identifier. Opaque Identifiers come in two types:
 
 | Type | State | Persistent across sessions? |
 | --- | --- | --- |
@@ -407,7 +407,7 @@ graph TD
     ext-twitch.tv --> your-extension.ext-twitch.tv
 ```
 
-`ext-twitch.tv` is the host for all Extensions. For historical reasons, subdomains of a domain like `myextension.twitch.tv` are given certain access rights over `twitch.tv`. For example, due to historical Cookie Security policies, `myextension.twitch.tv` can add cookies to `twitch.tv`, potentially overwriting a userâs existing session.
+`ext-twitch.tv` is the host for all Extensions. For historical reasons, subdomains of a domain like `myextension.twitch.tv` are given certain access rights over `twitch.tv`. For example, due to historical Cookie Security policies, `myextension.twitch.tv` can add cookies to `twitch.tv`, potentially overwriting a user’s existing session.
 
 For this reason, Twitch Extensions are all based on ext-twitch.tv. This causes the web browser to treat twitch Extensions as entirely separate to `twitch.tv` itself.
 
@@ -419,27 +419,27 @@ The Extension Supervisor is located at `supervisor.ext-twitch.tv`. When an Exten
 
 The supervisor generates a Content Security Policy `frame-src` directive that prevents the Extension from loading anything other than the Extension, and then embeds the Extension itself as an iframe.
 
-This prevents bad actors from making an Extension load content which isnât vetted by the Extensions Review Process.
+This prevents bad actors from making an Extension load content which isn’t vetted by the Extensions Review Process.
 
 ## Restrictions on content
 
 | Content Type | Policy Name | Allowed |
 | --- | --- | --- |
-| Default | `default-src` | â The Extensionâs files and the Extension Helper |
-| Images | `img-src` | â The Extensionâs files  â The âAllowlist for Image Domainsâ specified in the developer console.  â [Google Analytics](https://dev.twitch.tv/docs/extensions/#google-analytics) |
-| Sound and video | `media-src` | â The Extensionâs files  â The âAllowlist for Media Domainsâ specified in the developer console. |
-| Remote content | `connect-src` | â The Extensionâs files  â The Twitch API  â Twitch PubSub  â The âAllowlist for URL Fetching Domainsâ specified in the developer console.  â [Google Analytics](https://dev.twitch.tv/docs/extensions/#google-analytics) |
-| Styles | `style-src` | â `<style>` tags and inline `style=` attributes  â The Extensionâs files  â [Google WebFonts](https://dev.twitch.tv/docs/extensions/#google-webfonts) |
-| Fonts | `font-src` | â The Extensionâs files  â [Google WebFonts](https://dev.twitch.tv/docs/extensions/#google-webfonts) |
-| Scripts (JavaScript) | `script-src` | â The Extensionâs files  â The Extension Helper  â [Google Analytics](https://dev.twitch.tv/docs/extensions/#google-analytics) |
-| Insecure content | `block-all-mixed-content` | â |
-| Embedded iframe content | `frame-src` | â |
+| Default | `default-src` | ✅ The Extension’s files and the Extension Helper |
+| Images | `img-src` | ✅ The Extension’s files  ✅ The “Allowlist for Image Domains” specified in the developer console.  ✅ [Google Analytics](https://dev.twitch.tv/docs/extensions/#google-analytics) |
+| Sound and video | `media-src` | ✅ The Extension’s files  ✅ The “Allowlist for Media Domains” specified in the developer console. |
+| Remote content | `connect-src` | ✅ The Extension’s files  ✅ The Twitch API  ✅ Twitch PubSub  ✅ The “Allowlist for URL Fetching Domains” specified in the developer console.  ✅ [Google Analytics](https://dev.twitch.tv/docs/extensions/#google-analytics) |
+| Styles | `style-src` | ✅ `<style>` tags and inline `style=` attributes  ✅ The Extension’s files  ✅ [Google WebFonts](https://dev.twitch.tv/docs/extensions/#google-webfonts) |
+| Fonts | `font-src` | ✅ The Extension’s files  ✅ [Google WebFonts](https://dev.twitch.tv/docs/extensions/#google-webfonts) |
+| Scripts (JavaScript) | `script-src` | ✅ The Extension’s files  ✅ The Extension Helper  ✅ [Google Analytics](https://dev.twitch.tv/docs/extensions/#google-analytics) |
+| Insecure content | `block-all-mixed-content` | ❌ |
+| Embedded iframe content | `frame-src` | ❌ |
 
-A Content Security Policy is a set of protocols that help prevent bad actors from compromising web content. Twitch Extensionsâ policy specifies what kind of content can be loaded and from where. Since a bad actorâs goal is usually to inject their own code, the policy prevents nearly all cross-site scripting and redress attacks.
+A Content Security Policy is a set of protocols that help prevent bad actors from compromising web content. Twitch Extensions’ policy specifies what kind of content can be loaded and from where. Since a bad actor’s goal is usually to inject their own code, the policy prevents nearly all cross-site scripting and redress attacks.
 
 The Content Security Policy is dynamically constructed for each Extension and includes the allowlists provided in the developer console configuration. Below is a CSP example that could be expected for an Extension. Line spacing has been used instead of semicolons for readability.
 
-> NOTE: You must use the Developer Console to configure your extensionâs Content Security Policy. You may not configure the policy using  tags in your extensionâs HTML files.
+> NOTE: You must use the Developer Console to configure your extension’s Content Security Policy. You may not configure the policy using  tags in your extension’s HTML files.
 
 ```
 content-security-policy:
@@ -466,15 +466,15 @@ The following sections discuss each of these directives in further detail.
 
 ### Default restrictions on content
 
-`default-src` is a Content Security Policy directive that is used as a fallback for all content that doesnât have a specific policy associated with it. For a Twitch Extension, this is the Extensionâs own origin. That is, where there is no other specific policy, an Extension may only load its own files.
+`default-src` is a Content Security Policy directive that is used as a fallback for all content that doesn’t have a specific policy associated with it. For a Twitch Extension, this is the Extension’s own origin. That is, where there is no other specific policy, an Extension may only load its own files.
 
 ### Restrictions on images
 
-`img-src` is a Content Security Policy directive that restricts where images can load from. In the case of Extensions, this is set to `'self'`, `https://<extension_id>.ext-twitch.tv`, `https://www.google-analytics.com`, and the âAllowlist for Image Domainsâ specified in the developer console.
+`img-src` is a Content Security Policy directive that restricts where images can load from. In the case of Extensions, this is set to `'self'`, `https://<extension_id>.ext-twitch.tv`, `https://www.google-analytics.com`, and the “Allowlist for Image Domains” specified in the developer console.
 
 ### Restrictions on media
 
-`media-src` is a Content Security Policy directive that restricts where media, such as audio and video, can load from. In the case of Extensions, this set to `'self'`, `https://<extension_id>.ext-twitch.tv`, and the âAllowlist for Media Domainsâ specified in the developer console.
+`media-src` is a Content Security Policy directive that restricts where media, such as audio and video, can load from. In the case of Extensions, this set to `'self'`, `https://<extension_id>.ext-twitch.tv`, and the “Allowlist for Media Domains” specified in the developer console.
 
 ### Restrictions on fonts
 
@@ -482,11 +482,11 @@ The following sections discuss each of these directives in further detail.
 
 ### Restrictions on style
 
-`style-src` is a Content Security Policy directive that restricts where style information can load from. In the case of Extensions, this is set to `'self'`, `'unsafe-inline'`, `https://<extension_id>.ext-twitch.tv` and `https://fonts.google.com`. This means that styles such as CSS can be loaded from the Extensionâs own files, Google WebFonts, and inline within HTML tags.
+`style-src` is a Content Security Policy directive that restricts where style information can load from. In the case of Extensions, this is set to `'self'`, `'unsafe-inline'`, `https://<extension_id>.ext-twitch.tv` and `https://fonts.google.com`. This means that styles such as CSS can be loaded from the Extension’s own files, Google WebFonts, and inline within HTML tags.
 
 ### Restrictions on Javascript HTTP requests
 
-`connect-src` is a Content Security Policy directive that restricts what URLs can be used to fetch data. In the case of Extensions, this is set to `'self'`, `https://<extension_id>.ext-twitch.tv`, `https://api.twitch.tv`, `wss://pubsub-edge.twitch.tv`, `https://www.google-analytics.com`, `https://stats.g.doubleclick.net`, and the âAllowlist for URL Fetching Domainsâ specified in the developer console.
+`connect-src` is a Content Security Policy directive that restricts what URLs can be used to fetch data. In the case of Extensions, this is set to `'self'`, `https://<extension_id>.ext-twitch.tv`, `https://api.twitch.tv`, `wss://pubsub-edge.twitch.tv`, `https://www.google-analytics.com`, `https://stats.g.doubleclick.net`, and the “Allowlist for URL Fetching Domains” specified in the developer console.
 
 ### Restrictions on scripts
 
@@ -500,21 +500,21 @@ The following sections discuss each of these directives in further detail.
 
 | Action | Policy Name | Allowed |
 | --- | --- | --- |
-| HTML Forms | [`allow-forms`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Popup windows (of webpages) | [`allow-popups`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Unsandboxed popups | [`allow-popups-to-escape-sandbox`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Run Scripts | [`allow-scripts`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Have own web originâ | [`allow-same-origin`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Downloads without user interaction | [`allow-downloads-without-user-activation`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| `alert()`, `prompt()`, `print()`, `confirm()`, other modals | [`allow-modals`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Lock the orientation of the screen | [`allow-orientation-lock`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Lock the pointer to the extension | [`allow-pointer-lock`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Start a presentation session | [`allow-presentation-session`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Access Twitch cookies with user confirmation | [`allow-storage-access-by-user-activation`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Navigate Twitch to somewhere else | [`allow-top-navigation`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
-| Navigate Twitch to somewhere else, if the user clicks a link | [`allow-top-navigation-by-user-activation`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | â |
+| HTML Forms | [`allow-forms`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ✅ |
+| Popup windows (of webpages) | [`allow-popups`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ✅ |
+| Unsandboxed popups | [`allow-popups-to-escape-sandbox`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ✅ |
+| Run Scripts | [`allow-scripts`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ✅ |
+| Have own web origin† | [`allow-same-origin`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ✅ |
+| Downloads without user interaction | [`allow-downloads-without-user-activation`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ❌ |
+| `alert()`, `prompt()`, `print()`, `confirm()`, other modals | [`allow-modals`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ❌ |
+| Lock the orientation of the screen | [`allow-orientation-lock`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ❌ |
+| Lock the pointer to the extension | [`allow-pointer-lock`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ❌ |
+| Start a presentation session | [`allow-presentation-session`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ❌ |
+| Access Twitch cookies with user confirmation | [`allow-storage-access-by-user-activation`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ❌ |
+| Navigate Twitch to somewhere else | [`allow-top-navigation`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ❌ |
+| Navigate Twitch to somewhere else, if the user clicks a link | [`allow-top-navigation-by-user-activation`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe) | ❌ |
 
-â  allows the Extension to load its own content, use CORS, and set and read cookies amongst other things.
+† allows the Extension to load its own content, use CORS, and set and read cookies amongst other things.
 
 Extensions use iframe sandboxing to prevent Extensions messing with Twitch without permission. This includes opening popups that might appear to be from Twitch, locking the cursor to the Extension amongst other things. The current sandbox configuration is:
 

@@ -9,7 +9,7 @@
 
 > As of July 9th 2024, there is no longer a requirement to have an Apple Developer account, or fill out the "iOS Allowlist Request" form, to allow an Extension to work on the iOS version of the Twitch app. All mobile Extensions, existing and new, are available on iOS and Android without additional requirements in the submission process.
 
-Twitch API support for front-end Extensions is available through the [Extension helper](https://dev.twitch.tv/docs/extensions/reference#helper-extensions). A JWT token is provided in the authorization context, which can be used to authorize calls to Twitch API endpoints in place of app and user access tokens. This âHelix JWTâ is unique to each Extension viewer and is managed by Twitch with no action required from the developer. Extension front ends can gain access to tokens, including this one specifically for Twitch API requests, with `onAuthorized`.
+Twitch API support for front-end Extensions is available through the [Extension helper](https://dev.twitch.tv/docs/extensions/reference#helper-extensions). A JWT token is provided in the authorization context, which can be used to authorize calls to Twitch API endpoints in place of app and user access tokens. This “Helix JWT” is unique to each Extension viewer and is managed by Twitch with no action required from the developer. Extension front ends can gain access to tokens, including this one specifically for Twitch API requests, with `onAuthorized`.
 
 ```
 window.Twitch.ext.onAuthorized(function(auth) {

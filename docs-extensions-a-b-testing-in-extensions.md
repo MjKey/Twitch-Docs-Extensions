@@ -17,7 +17,7 @@ The process of implementing A/B testing has four steps:
 
 ## Step 1: Identify your Goal
 
-Identify the goal of your A/B testing. For example, are you interested in whether users click a certain link or button, or do you want to follow a userâs âpage-pathâ through the extension (the sequence of pages a user clicks while navigating through an extension)?
+Identify the goal of your A/B testing. For example, are you interested in whether users click a certain link or button, or do you want to follow a user’s “page-path” through the extension (the sequence of pages a user clicks while navigating through an extension)?
 
 ## Step 2: Create a Variation
 
@@ -31,13 +31,13 @@ Record events as users interact with your extension. For example, record the but
 
 ## Step 4: Analyze Results and Draw Conclusions
 
-Analyze the data you collected. If there is a clear winner, deploy it. If the test is inconclusive, see what insights you can draw from your data and test them in subsequent rounds of A/B tests.Â
+Analyze the data you collected. If there is a clear winner, deploy it. If the test is inconclusive, see what insights you can draw from your data and test them in subsequent rounds of A/B tests.
 
 ## Sample Code
 
 ```
 twitch.ext.onAuthorized(function (auth) {
-  //Letâs assume this returns a valid TUID by decoding the token
+  //Let’s assume this returns a valid TUID by decoding the token
   tuid = getUserID(auth.token);
   // enable the GREEN button for even number Broadcaster ID
   if (value%2 == 0){

@@ -13,7 +13,7 @@
 
 This guide explains the high-level steps needed to enable Google Analytics to track events from within your Extension.
 
-This guide does not cover Safari on Mac and the Twitch iOS app.Â
+This guide does not cover Safari on Mac and the Twitch iOS app.
 
 ## Configuring your Extension to Use Google Analytics
 
@@ -25,7 +25,7 @@ Some examples of events are loading of a page, clicking on a link or a button, a
 
 ## Note on GDPR
 
-Google Analytics collects user IP data by default. Since this is considered personal data under GDPR (General Data Protection Regulation), we strongly recommend that developers anonymize the userâs IP address in their applications. The sample below demonstrates how to implement this.
+Google Analytics collects user IP data by default. Since this is considered personal data under GDPR (General Data Protection Regulation), we strongly recommend that developers anonymize the user’s IP address in their applications. The sample below demonstrates how to implement this.
 
 ## Sample Code
 
@@ -48,14 +48,14 @@ GA Extension/
 
 ## Next Steps
 
-First, add `analytics.js` to your `viewer.js` file:Â  Â
+First, add `analytics.js` to your `viewer.js` file:
 
 ```
-(âfunctionâ(i,s,o,g,r,a,m){i[â'GoogleAnalyticsObject'â]=r;i[r]=i[r]||âfunctionâ(){ (i[r].q=i[r].q||[]).push(arguments)},i[r].l=â1â*ânewâ âDateâ();a=s.createElement(o), m=s.getElementsByTagName(o)[â0â];a.async=â1â;a.src=g;m.parentNode.insertBefore(a,m) })(window,document,â'script'â,â'https://www.google-analytics.com/analytics.js'â,â'ga'â);
-ga(â'create'â, â'UA-123456-1'â, {
+(​function​(i,s,o,g,r,a,m){i[​'GoogleAnalyticsObject'​]=r;i[r]=i[r]||​function​(){ (i[r].q=i[r].q||[]).push(arguments)},i[r].l=​1​*​new​ ​Date​();a=s.createElement(o), m=s.getElementsByTagName(o)[​0​];a.async=​1​;a.src=g;m.parentNode.insertBefore(a,m) })(window,document,​'script'​,​'https://www.google-analytics.com/analytics.js'​,​'ga'​);
+ga(​'create'​, ​'UA-123456-1'​, {
     cookieFlags: 'max-age=7200;secure;samesite=none'
-}â);
-ga(â'set'â, â'anonymizeIp'â, âtrueâ);
+}​);
+ga(​'set'​, ​'anonymizeIp'​, ​true​);
 ```
 
 Second, send a page-load event to Google Analytics via JavaScript:
@@ -80,7 +80,7 @@ ga('send', 'event', 'Click', 'Click_'+$(this).attr("id"), 'ButtonClickDetail');
   });
 ```
 
-The code snippet above sends two events to Google Analytics. Â The first event is tied to the loading of a page; it sends the text of the element with the ID `pageViewHeader`. The second event fires when a button is clicked; it sends the ID of the button element.
+The code snippet above sends two events to Google Analytics.  The first event is tied to the loading of a page; it sends the text of the element with the ID `pageViewHeader`. The second event fires when a button is clicked; it sends the ID of the button element.
 
 Fourth, attach JavaScript to your panel HTML:
 

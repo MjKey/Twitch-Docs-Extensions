@@ -17,7 +17,7 @@ In Local Test, you can install your Extension on your own channel, in the Extens
 
 ## Twitch CDN & Hosted Test
 
-When youâre satisfied with the locally-hosted test version, upload your Extensionâs assets to and begin serving them from the Twitch CDN. Then you can transition the version to Hosted Test, to test that the Extension still works when served from Twitch.
+When you’re satisfied with the locally-hosted test version, upload your Extension’s assets to and begin serving them from the Twitch CDN. Then you can transition the version to Hosted Test, to test that the Extension still works when served from Twitch.
 
 If you are in Hosted Test and want to change any of your Extension version details, you must move back to Local Test.
 
@@ -25,7 +25,7 @@ In both Local Test and Hosted Test, Extensions are visible only to a developer-p
 
 ## Review
 
-Once you complete the hosted test, you can submit the version for Review. While in review, all test accounts can continue to test the Extension as before.Â
+Once you complete the hosted test, you can submit the version for Review. While in review, all test accounts can continue to test the Extension as before.
 
 Only one version of an Extension can be in Review at a time. Once a version is in Review, the only way to change it is to go back to Local Test, make changes, upload the assets again, then re-submit the version for review. Bear in mind that re-submitting resets your place in the review queue.
 
@@ -34,7 +34,7 @@ Only one version of an Extension can be in Review at a time. Once a version is i
 After an Extension version is reviewed by Twitch, it is placed into one of three states:
 
 * **Pending Action** means revisions are required. You are contacted at the email address you provided and told any the reason the Extension was not approved. You can then take the extension back to a test state, iterate on the issues, and re-submit for review. You do not need to create a new version.
-* **Rejected** means Twitch views the Extension as inappropriate and will not accept it. The Extensionâs Client ID, which is a unique identifier, is permanently revoked. Rejected is a terminal state.
+* **Rejected** means Twitch views the Extension as inappropriate and will not accept it. The Extension’s Client ID, which is a unique identifier, is permanently revoked. Rejected is a terminal state.
 * **Approved** means you can release your Extension at any time. You can go back to a test state if desired, but you will have to go through another full review cycle.
 
 ## Released
@@ -77,7 +77,7 @@ To update an Extension after it has been released, create a new version and subm
 
 ## Deleting an Extension
 
-If you decide to stop supporting your Extension, you can delete it. Deleting an Extension is not reversible, and you canât delete specific versions of an Extension.
+If you decide to stop supporting your Extension, you can delete it. Deleting an Extension is not reversible, and you can’t delete specific versions of an Extension.
 
 To delete an Extension, go to the Extensions developer console, then:
 
@@ -111,7 +111,7 @@ When you click to submit your Extension for review, you are prompted to enter th
 
 ### Version Details
 
-Most of the information on the Version Details tab is displayed in the Discovery tab on a streamerâs dashboard. For tips on using discovery to your best advantage, see [Designing Extensions](https://dev.twitch.tv/docs/extensions/designing/).
+Most of the information on the Version Details tab is displayed in the Discovery tab on a streamer’s dashboard. For tips on using discovery to your best advantage, see [Designing Extensions](https://dev.twitch.tv/docs/extensions/designing/).
 
 There are three categories of fields to be entered: general settings, image assets, and miscellaneous other fields.
 
@@ -126,7 +126,7 @@ There are three categories of fields to be entered: general settings, image asse
 | General Category | If your Extension fits in more than one category, chose the most appropriate one. Don’t choose a category that your Extension clearly does not fit into. The drop-down list has these categories:   * **Extension for Games**: Extensions that are built specifically to support games, either a specific game or many games. * **Games in Extensions**: Extensions that contain games. * **Schedule and Countdowns**: Extensions that allow broadcasters to communicate to their communities their next event or stream. * **Polling and Voting**: Extensions that enable broadcasters to get viewer feedback. * **Loyalty and Recognition**: Extensions that help viewers use loyalty points or provide a way for them to be recognized in the channel, such as a leaderboard. * **Music**: Extensions that enable broadcasters to show their current song or enable viewers to request songs from the broadcaster. * **Viewer Engagement**: Extensions that provide different ways for viewers to engage, and do not fall into another category * **Streamer Tools**: Extensions that do not fall into another category. |
 | Game Category | If your Extension supports specific games, you can indicate which ones here. Select up to 15 games. Start typing and the field will list available options. List only those games your Extension supports.  This field is required for Extensions integrated with a game. |
 
-**Image Assets**Â
+**Image Assets**
 
 | Field | Description |
 | --- | --- |
@@ -137,9 +137,9 @@ There are three categories of fields to be entered: general settings, image asse
 
 **Other Fields**
 
-| FieldÂ | Description |
+| Field | Description |
 | --- | --- |
-| Author Email | Contact information for the Extension creator. This is used to contact the developer with information about the Extensionâs lifecycle. Twitch will never reveal this email to anyone on the site.  After you submit this information, you will get a verification email. Be sure to click on the link in the email. If you have not done this, you will not get email notifications about file-upload issues or Extension approval. |
+| Author Email | Contact information for the Extension creator. This is used to contact the developer with information about the Extension’s lifecycle. Twitch will never reveal this email to anyone on the site.  After you submit this information, you will get a verification email. Be sure to click on the link in the email. If you have not done this, you will not get email notifications about file-upload issues or Extension approval. |
 | Support Email | Public contact information for support-related queries from streamers. |
 | EULA or Terms of Service URL | Reference URL for your End User License Agreement or Terms of Service. |
 | Privacy Policy URL | Reference URL for your privacy policy |
@@ -148,8 +148,8 @@ There are three categories of fields to be entered: general settings, image asse
 
 | Miscellaneous Fields | Description |
 | --- | --- |
-| Request Identity Link | Default: **No**. Select **Yes** if your Extension needs to know the viewerâs numeric Twitch ID. Once the viewer accepts your request to share his Twitch identity, the viewerâs numeric Twitch ID is provided in the Extension Helperâs `onAuthorized`callback function. For details about these callbacks and the JWT format, see the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference). |
-| Chat Capabilities | Default: **No**. Select **Yes** only if your Extension calls [Send Extension Chat Message](https://dev.twitch.tv/docs/api/reference#send-extension-chat-message). If you select this, be sure to include details of your Extensionâs chat functionality in your Extension description. |
+| Request Identity Link | Default: **No**. Select **Yes** if your Extension needs to know the viewer’s numeric Twitch ID. Once the viewer accepts your request to share his Twitch identity, the viewer’s numeric Twitch ID is provided in the Extension Helper’s `onAuthorized`callback function. For details about these callbacks and the JWT format, see the [Extensions Reference](https://dev.twitch.tv/docs/extensions/reference). |
+| Chat Capabilities | Default: **No**. Select **Yes** only if your Extension calls [Send Extension Chat Message](https://dev.twitch.tv/docs/api/reference#send-extension-chat-message). If you select this, be sure to include details of your Extension’s chat functionality in your Extension description. |
 
 | Configuration Fields | Description |
 | --- | --- |
@@ -164,7 +164,7 @@ Select how you will configure your Extension:
 | Field | Description |
 | --- | --- |
 | Will you monetize your Extension? | Default: **No Bits support.** Indicates whether your Extension can accept Bits. |
-| Subscription Status | Default: **No** **subscription support**. Indicates whether your Extension can get a viewerâs subscription status. |
+| Subscription Status | Default: **No** **subscription support**. Indicates whether your Extension can get a viewer’s subscription status. |
 
 ### Extension Monetization within Organizations
 
@@ -174,7 +174,7 @@ Developers who wish to collaboratively build and manage Extensions can do so wit
 
 | Field | Description |
 | --- | --- |
-| Upload Version Assets Â | Before you can transition your Extension to Hosted Test, you must upload your assets to the Twitch CDN. Version assets must be a .zip format. The ZIP file cannot contain executable formats or files other than assets required to run the Extension.  Be sure to also update the Asset Hosting tab with the file paths specified in the ZIP directory, so we can properly serve your assets on twitch.tv. |
+| Upload Version Assets | Before you can transition your Extension to Hosted Test, you must upload your assets to the Twitch CDN. Version assets must be a .zip format. The ZIP file cannot contain executable formats or files other than assets required to run the Extension.  Be sure to also update the Asset Hosting tab with the file paths specified in the ZIP directory, so we can properly serve your assets on twitch.tv. |
 
 ### Asset Hosting
 
@@ -186,7 +186,7 @@ When an Extension is being hosted on Twitch, you must adhere to certain content 
 * You cannot use iFrames within your Extension.
 * You can use either HTTPS or WSS to connect to external sources such as an EBS.
 * You cannot have fonts or scripts hosted outside of the Extension files except for Google Fonts and Google Analytics.
-* Fonts can only be loaded as a local file or by using Google Fonts. If using a local font and Webpack, Webpackâs url-loader will convert fonts under a specified size to a base64 URI, which will violate the CSP. To resolve this, use file-loader instead.
+* Fonts can only be loaded as a local file or by using Google Fonts. If using a local font and Webpack, Webpack’s url-loader will convert fonts under a specified size to a base64 URI, which will violate the CSP. To resolve this, use file-loader instead.
 
 **CSP for Reference**
 
@@ -210,7 +210,5 @@ The fields on the Access tab require comma-separated lists of account IDs, not n
 
 | Fields | Description |
 | --- | --- |
-| Streamer Allowlist | Account IDs in this list are the only Twitch streamers who can install this Extension after release using the **Invite Only** tab on the streamerâs Extensions Manager. If this field is blank, any Twitch user can install this Extension using the Extension Discovery Directory.  Be sure to check your allowlist before submitting your Extension for review. If your Extension has allowlisted streamers when you submit it for review, the approved Extension is visible only to those streamers. After review, changing the allowlist requires re-submitting your Extension for review. |
+| Streamer Allowlist | Account IDs in this list are the only Twitch streamers who can install this Extension after release using the **Invite Only** tab on the streamer’s Extensions Manager. If this field is blank, any Twitch user can install this Extension using the Extension Discovery Directory.  Be sure to check your allowlist before submitting your Extension for review. If your Extension has allowlisted streamers when you submit it for review, the approved Extension is visible only to those streamers. After review, changing the allowlist requires re-submitting your Extension for review. |
 | Testing Account Allowlist | Account IDs of streamers who will be able to install and activate the Extension on their channels and view the Extension on any channel where it is activated. By default, you can install, activate, and view this Extension on your channel  Adding IDs here prevents streamers outside the allowlist from installing the Extension once it is approved. If this is list empty or missing, all streamers can use the Extension. Accounts on the Testing Account Allowlist can install the Extension even if they are not on the Streamer Allowlist. |
-
-Â
